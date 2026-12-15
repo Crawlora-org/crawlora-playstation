@@ -1,0 +1,1803 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "playstation.AddOn": {
+      "properties": {
+        "classification": {
+          "description": "Store classification of the add-on, for example `ADD_ON_PACK`.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Add-on name as shown on the PlayStation Store.",
+          "type": "string"
+        },
+        "price": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/playstation.DetailPrice"
+            }
+          ],
+          "description": "Purchase price of the add-on."
+        },
+        "product_id": {
+          "description": "PlayStation Store product id of the add-on. Use it with the product endpoint.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.CollectionLink": {
+      "properties": {
+        "category_id": {
+          "type": "string"
+        },
+        "link_type": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.ConceptDetail": {
+      "properties": {
+        "add_ons": {
+          "description": "Downloadable add-ons, such as expansions or in-game currency, sold for the title.",
+          "items": {
+            "$ref": "#/definitions/playstation.AddOn"
+          },
+          "type": "array"
+        },
+        "content_rating": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/playstation.ContentRating"
+            }
+          ],
+          "description": "Age rating of the title."
+        },
+        "default_product_id": {
+          "description": "Product id of the title's default edition. Use it with the product endpoint.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Long description of the title from its PlayStation Store page.",
+          "type": "string"
+        },
+        "editions": {
+          "description": "Purchasable game editions and bundles of the title.",
+          "items": {
+            "$ref": "#/definitions/playstation.Edition"
+          },
+          "type": "array"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of the concept this response does not model as its\nown member, mirroring the store's concept object: every description entry (not only the\nlong one), the editions' and default product's full call-to-action lists with every price\ndetail, and any field the store adds later.",
+          "type": "object"
+        },
+        "genres": {
+          "description": "Genre names the title is filed under.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "PlayStation Store concept id, which groups every edition and add-on of a title.",
+          "type": "string"
+        },
+        "invariant_name": {
+          "description": "Language-independent name of the title.",
+          "type": "string"
+        },
+        "media": {
+          "description": "Images and videos shown on the title's store page.",
+          "items": {
+            "$ref": "#/definitions/playstation.Media"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Title name as shown on the PlayStation Store.",
+          "type": "string"
+        },
+        "platforms": {
+          "description": "PlayStation platforms the title is available on, for example `PS4` or `PS5`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/playstation.DetailPrice"
+            }
+          ],
+          "description": "Purchase price of the title's default edition."
+        },
+        "publisher": {
+          "description": "Publisher of the title.",
+          "type": "string"
+        },
+        "release_date": {
+          "description": "Release date of the title, in ISO 8601.",
+          "type": "string"
+        },
+        "source_url": {
+          "description": "PlayStation Store page the data was read from.",
+          "type": "string"
+        },
+        "star_rating": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/playstation.StarRating"
+            }
+          ],
+          "description": "Aggregate user rating of the title."
+        }
+      },
+      "type": "object"
+    },
+    "playstation.ConceptReview": {
+      "properties": {
+        "author": {
+          "$ref": "#/definitions/playstation.ReviewAuthor"
+        },
+        "comment": {
+          "type": "string"
+        },
+        "edition_name": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of this review the typed members do not model,\nmirroring the store's review tile: `isUserReported`, `userVote`, the author's avatar\nand profile leftovers, and any field the store adds later.",
+          "type": "object"
+        },
+        "helpful_count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "is_spoiler": {
+          "type": "boolean"
+        },
+        "last_updated": {
+          "type": "string"
+        },
+        "product_name": {
+          "type": "string"
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.ConceptReviewsResponse": {
+      "properties": {
+        "concept_id": {
+          "type": "string"
+        },
+        "has_next_page": {
+          "type": "boolean"
+        },
+        "name": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "returned": {
+          "type": "integer"
+        },
+        "reviews": {
+          "items": {
+            "$ref": "#/definitions/playstation.ConceptReview"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "star_rating": {
+          "$ref": "#/definitions/playstation.StarRating"
+        },
+        "total_count": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.ContentRating": {
+      "properties": {
+        "authority": {
+          "description": "Rating board that issued the rating, for example `ESRB`.",
+          "type": "string"
+        },
+        "description": {
+          "description": "Rating label in plain words, for example `ESRB Mature 17+`.",
+          "type": "string"
+        },
+        "descriptors": {
+          "description": "Descriptors are the human-readable content/interactivity disclosures the\nrating carries (e.g. \"Blood\", \"Violence\", \"In-Game Purchases\", \"Users\nInteract\"), merged from the store's descriptors + interactiveElements lists.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Rating identifier as the store gives it, for example `ESRB_MATURE_17`.",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the rating board's page for this rating.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.DetailPrice": {
+      "properties": {
+        "applicability": {
+          "description": "How the price applies, for example `OUTRIGHT` for a one-time purchase.",
+          "type": "string"
+        },
+        "base_price": {
+          "description": "Regular price as a formatted string, for example `$59.99`.",
+          "type": "string"
+        },
+        "base_price_value": {
+          "description": "Regular price in the smallest currency unit, for example cents for USD.",
+          "type": "integer"
+        },
+        "currency_code": {
+          "description": "Currency code of the price, for example `USD`.",
+          "type": "string"
+        },
+        "discount_text": {
+          "description": "Discount label shown on the store, for example `-67%`.",
+          "type": "string"
+        },
+        "discounted_price": {
+          "description": "Current price after discount as a formatted string.",
+          "type": "string"
+        },
+        "discounted_value": {
+          "description": "Current price after discount in the smallest currency unit, for example cents for USD.",
+          "type": "integer"
+        },
+        "end_time": {
+          "description": "Time the offer ends, as the store gives it.",
+          "type": "string"
+        },
+        "is_exclusive": {
+          "description": "Whether the store marks the price as exclusive to a membership.",
+          "type": "boolean"
+        },
+        "is_free": {
+          "description": "Whether the item is free.",
+          "type": "boolean"
+        },
+        "is_tied_to_subscription": {
+          "description": "Whether the store marks the price as tied to a subscription.",
+          "type": "boolean"
+        },
+        "service_branding": {
+          "description": "Names of the PlayStation services the price is tied to.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "upsell_text": {
+          "description": "Promotional text the store shows next to the price.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.Edition": {
+      "properties": {
+        "classification": {
+          "description": "Store classification of the edition, for example `FULL_GAME`.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Edition name as shown on the PlayStation Store.",
+          "type": "string"
+        },
+        "platforms": {
+          "description": "PlayStation platforms the edition is available on.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/playstation.DetailPrice"
+            }
+          ],
+          "description": "Purchase price of the edition."
+        },
+        "product_id": {
+          "description": "PlayStation Store product id of the edition. Use it with the product endpoint.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.Facet": {
+      "properties": {
+        "display_name": {
+          "description": "Filter name as shown on the store, for example `Price`.",
+          "type": "string"
+        },
+        "name": {
+          "description": "Filter key, for example `webBasePrice`.",
+          "type": "string"
+        },
+        "values": {
+          "description": "Selectable values of the filter.",
+          "items": {
+            "$ref": "#/definitions/playstation.FacetValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.FacetValue": {
+      "properties": {
+        "count": {
+          "description": "Number of items matching this filter value.",
+          "type": "integer"
+        },
+        "display_name": {
+          "description": "Filter value as shown on the store, for example `Free`.",
+          "type": "string"
+        },
+        "key": {
+          "description": "Value to select this filter option, for example `0-0`.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.GridResponse": {
+      "properties": {
+        "count": {
+          "description": "Number of items returned on this page.",
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries the upstream grid members this response does not model, mirroring the\ngrid object. Each item's own extras sit on the item.",
+          "type": "object"
+        },
+        "facets": {
+          "description": "Filters available for the grid, each with its values and counts.",
+          "items": {
+            "$ref": "#/definitions/playstation.Facet"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "PlayStation Store category id of the grid.",
+          "type": "string"
+        },
+        "items": {
+          "description": "Items on this page of the grid.",
+          "items": {
+            "$ref": "#/definitions/playstation.StoreItem"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Category name as shown on the store, for example `All games`.",
+          "type": "string"
+        },
+        "next_page": {
+          "description": "Number of the next page. Omitted on the last page.",
+          "type": "integer"
+        },
+        "page_info": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/playstation.PageInfo"
+            }
+          ],
+          "description": "Pagination details of the grid."
+        },
+        "source_url": {
+          "description": "PlayStation Store page the data was read from.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.ListPrice": {
+      "properties": {
+        "base_price": {
+          "description": "Regular price as a formatted string, for example `$19.99`.",
+          "type": "string"
+        },
+        "discount_text": {
+          "description": "Discount label shown on the store, for example `-50%`.",
+          "type": "string"
+        },
+        "discounted_price": {
+          "description": "Current price after discount as a formatted string.",
+          "type": "string"
+        },
+        "is_exclusive": {
+          "description": "Whether the store marks the price as exclusive to a membership.",
+          "type": "boolean"
+        },
+        "is_free": {
+          "description": "Whether the item is free.",
+          "type": "boolean"
+        },
+        "is_tied_to_subscription": {
+          "description": "Whether the store marks the price as tied to a subscription.",
+          "type": "boolean"
+        },
+        "service_branding": {
+          "description": "Names of the PlayStation services the price is tied to.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "upsell_service_branding": {
+          "description": "Names of the PlayStation services the upsell offer refers to.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "upsell_text": {
+          "description": "Promotional text the store shows next to the price.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.Media": {
+      "properties": {
+        "role": {
+          "description": "Role of the asset on the store page, as the store labels it.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Kind of asset, such as an image or a video.",
+          "type": "string"
+        },
+        "url": {
+          "description": "URL of the image or video.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.MerchResponse": {
+      "properties": {
+        "collections": {
+          "items": {
+            "$ref": "#/definitions/playstation.CollectionLink"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/playstation.StoreItem"
+          },
+          "type": "array"
+        },
+        "sections": {
+          "items": {
+            "$ref": "#/definitions/playstation.Section"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.PageInfo": {
+      "properties": {
+        "is_last": {
+          "description": "Whether this is the last page of results.",
+          "type": "boolean"
+        },
+        "offset": {
+          "description": "Position of the first item on this page within all results.",
+          "type": "integer"
+        },
+        "size": {
+          "description": "Number of items per page.",
+          "type": "integer"
+        },
+        "total_count": {
+          "description": "Total number of results across all pages.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.ProductDetail": {
+      "properties": {
+        "classification": {
+          "type": "string"
+        },
+        "concept_id": {
+          "type": "string"
+        },
+        "content_rating": {
+          "$ref": "#/definitions/playstation.ContentRating"
+        },
+        "edition_name": {
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of the product this response does not model as its\nown member, mirroring the store's product object, including every call-to-action and its\nfull price detail, and any field the store adds later.",
+          "type": "object"
+        },
+        "genres": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "media": {
+          "items": {
+            "$ref": "#/definitions/playstation.Media"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "np_title_id": {
+          "type": "string"
+        },
+        "platforms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "$ref": "#/definitions/playstation.DetailPrice"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "release_date": {
+          "type": "string"
+        },
+        "screen_languages": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "spoken_languages": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "star_rating": {
+          "$ref": "#/definitions/playstation.StarRating"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.ReviewAuthor": {
+      "properties": {
+        "avatar_url": {
+          "type": "string"
+        },
+        "is_officially_verified": {
+          "type": "boolean"
+        },
+        "is_ps_plus_subscriber": {
+          "type": "boolean"
+        },
+        "online_id": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.SearchResponse": {
+      "properties": {
+        "count": {
+          "description": "Number of items returned on this page.",
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries the upstream search members this response does not model, such as the\n`next` cursor. Each result's own extras sit on the result.",
+          "type": "object"
+        },
+        "items": {
+          "description": "Search results on this page.",
+          "items": {
+            "$ref": "#/definitions/playstation.StoreItem"
+          },
+          "type": "array"
+        },
+        "next_page": {
+          "description": "Number of the next page. Omitted on the last page.",
+          "type": "integer"
+        },
+        "page_info": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/playstation.PageInfo"
+            }
+          ],
+          "description": "Pagination details of the results."
+        },
+        "source_url": {
+          "description": "PlayStation Store page the data was read from.",
+          "type": "string"
+        },
+        "term": {
+          "description": "Search term that was run.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.Section": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/playstation.StoreItem"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.StarRating": {
+      "properties": {
+        "average": {
+          "description": "Average user rating out of 5.",
+          "type": "number"
+        },
+        "count": {
+          "description": "Number of user ratings.",
+          "type": "integer"
+        },
+        "distribution": {
+          "description": "Share of ratings at each star value, from 1 to 5.",
+          "items": {
+            "$ref": "#/definitions/playstation.StarRatingCount"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.StarRatingCount": {
+      "properties": {
+        "percent": {
+          "description": "Percentage of ratings that gave this star value.",
+          "type": "integer"
+        },
+        "stars": {
+          "description": "Star value, from 1 to 5.",
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.StoreItem": {
+      "properties": {
+        "classification": {
+          "description": "Store classification of the item, for example `FULL_GAME`.",
+          "type": "string"
+        },
+        "extras": {
+          "description": "Extras carries every upstream field of this result the typed members do not model,\nmirroring the shape of the store's result object, such as `defaultProduct` details and\nprice or media fields the store adds later.",
+          "type": "object"
+        },
+        "id": {
+          "description": "PlayStation Store id of the item. Use it with the concept endpoint when `kind` is `concept`, or with the product endpoint when it is `product`.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Type of store entry: `concept` or `product`.",
+          "type": "string"
+        },
+        "media": {
+          "description": "Images and videos for the item.",
+          "items": {
+            "$ref": "#/definitions/playstation.Media"
+          },
+          "type": "array"
+        },
+        "name": {
+          "description": "Item name as shown on the PlayStation Store.",
+          "type": "string"
+        },
+        "np_title_id": {
+          "description": "PlayStation title id of the item, for example `CUSA07408_00`.",
+          "type": "string"
+        },
+        "platforms": {
+          "description": "PlayStation platforms the item is available on.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/playstation.ListPrice"
+            }
+          ],
+          "description": "Price of the item."
+        }
+      },
+      "type": "object"
+    },
+    "playstation.SuggestItem": {
+      "properties": {
+        "classification": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "image": {
+          "$ref": "#/definitions/playstation.Media"
+        },
+        "name": {
+          "type": "string"
+        },
+        "platforms": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "price": {
+          "$ref": "#/definitions/playstation.SuggestPrice"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "release_date": {
+          "type": "string"
+        },
+        "short_name": {
+          "type": "string"
+        },
+        "store_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.SuggestPrice": {
+      "properties": {
+        "display": {
+          "type": "string"
+        },
+        "value": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.SuggestResponse": {
+      "properties": {
+        "cc": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/playstation.SuggestItem"
+          },
+          "type": "array"
+        },
+        "l": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "term": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.conceptResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/playstation.ConceptDetail"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.conceptReviewsResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/playstation.ConceptReviewsResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.gridResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/playstation.GridResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.merchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/playstation.MerchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.productResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/playstation.ProductDetail"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.searchResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/playstation.SearchResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "playstation.suggestResponseDoc": {
+      "properties": {
+        "code": {
+          "example": 200,
+          "type": "integer"
+        },
+        "data": {
+          "$ref": "#/definitions/playstation.SuggestResponse"
+        },
+        "msg": {
+          "example": "OK",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/playstation/browse": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of the PlayStation Store \"all games\" grid with per-item price, platforms, and media, plus the available filter facets (price, genre, platform, subscription, content type, etc.) with value counts. Pass page to advance; next_page is set when more results exist. Pass filter (repeatable facet:key values taken from the returned facets) and sort to narrow and order the grid. cc selects the store region (and price currency); l accepts a language code or locale such as en or en-US, with the locale's primary language used for text.",
+        "operationId": "playstation-browse",
+        "parameters": [
+          {
+            "default": 1,
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Repeatable facet:key filter taken from the grid facets, for example conceptGenres:ACTION or targetPlatforms:PS5. Values of one facet are OR-ed, different facets are AND-ed. Facet names: ageRating, conceptCompatibilityNotices, conceptGenres, conceptReleaseDate, productGenres, productReleaseDate, productVrCompatibility, storeDisplayClassification, targetPlatforms, webBasePrice",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "filter",
+            "type": "array",
+            "x-example": "targetPlatforms:PS5"
+          },
+          {
+            "description": "Sort order; omit for the store default",
+            "enum": [
+              "release_date_desc",
+              "release_date_asc",
+              "price_asc",
+              "price_desc",
+              "name_asc",
+              "name_desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/playstation.gridResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse the PlayStation Store all-games grid",
+        "tags": [
+          "playstation"
+        ]
+      }
+    },
+    "/playstation/category": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of a specific PlayStation Store category grid (by category UUID) with per-item price, platforms, and media, plus the available filter facets with value counts. Pass page to advance; next_page is set when more results exist. Pass filter (repeatable facet:key values taken from the returned facets) and sort to narrow and order the grid. cc selects the store region (and price currency); l accepts a language code or locale such as en or en-US, with the locale's primary language used for text.",
+        "operationId": "playstation-category",
+        "parameters": [
+          {
+            "description": "Category UUID",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "e7d3a34c-9a4a-4a94-a0d1-e42c94d0a3fb"
+          },
+          {
+            "default": 1,
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Repeatable facet:key filter taken from the grid facets, for example conceptGenres:ACTION or targetPlatforms:PS5. Values of one facet are OR-ed, different facets are AND-ed. Facet names: ageRating, conceptCompatibilityNotices, conceptGenres, conceptReleaseDate, productGenres, productReleaseDate, productVrCompatibility, storeDisplayClassification, targetPlatforms, webBasePrice",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "filter",
+            "type": "array",
+            "x-example": "targetPlatforms:PS5"
+          },
+          {
+            "description": "Sort order; omit for the store default",
+            "enum": [
+              "release_date_desc",
+              "release_date_asc",
+              "price_asc",
+              "price_desc",
+              "name_asc",
+              "name_desc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/playstation.gridResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse a PlayStation Store category grid",
+        "tags": [
+          "playstation"
+        ]
+      }
+    },
+    "/playstation/concept": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns store metadata for a PlayStation concept: title, publisher, release date, platforms, genres, description, content rating, aggregate star rating, the default product's purchase price, media, and the full lists of purchasable editions and add-ons. cc selects the store region (and price currency); l accepts a language code or locale such as en or en-US, with the locale's primary language used for text.",
+        "operationId": "playstation-concept",
+        "parameters": [
+          {
+            "description": "Numeric PlayStation concept id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "10000237"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/playstation.conceptResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PlayStation Store details for a concept (game hub)",
+        "tags": [
+          "playstation"
+        ]
+      }
+    },
+    "/playstation/concept/reviews": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of written PlayStation Store reviews for a concept (game hub), each with its title, body, rating, helpful count, spoiler flag, the edition the reviewer owned, and reviewer identity (online id, PS Plus subscriber status, verified-purchase status, avatar). Also includes the concept's aggregate star rating (including its rating distribution). page/page_size page through the full review list (total_count reports the true upstream review count, has_next_page whether a later page has more), sort controls ordering, and rating optionally filters to one star value. Reviews are region-scoped: cc selects the store region whose reviews are returned (and the price currency); l accepts a language code or locale such as en or en-US, with the locale's primary language used for text.",
+        "operationId": "playstation-concept-reviews",
+        "parameters": [
+          {
+            "description": "Numeric PlayStation concept id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "10002456"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          },
+          {
+            "default": 1,
+            "description": "1-based page number",
+            "in": "query",
+            "maximum": 10000,
+            "minimum": 1,
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 10,
+            "description": "Reviews per page",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 1,
+            "name": "page_size",
+            "type": "integer"
+          },
+          {
+            "default": "latest",
+            "description": "Sort order",
+            "enum": [
+              "latest",
+              "oldest",
+              "helpful"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Filter to one star rating (1-5)",
+            "in": "query",
+            "maximum": 5,
+            "minimum": 1,
+            "name": "rating",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/playstation.conceptReviewsResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PlayStation concept reviews",
+        "tags": [
+          "playstation"
+        ]
+      }
+    },
+    "/playstation/deals": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the PlayStation Store deals landing page as a list of merchandising shelves (sections), each with its titles and per-item price, plus a flattened, de-duplicated item list across all shelves. cc selects the store region (and price currency); l accepts a language code or locale such as en or en-US, with the locale's primary language used for text.",
+        "operationId": "playstation-deals",
+        "parameters": [
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/playstation.merchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PlayStation Store deals shelves",
+        "tags": [
+          "playstation"
+        ]
+      }
+    },
+    "/playstation/latest": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the PlayStation Store latest-releases landing page as a list of merchandising shelves (sections), each with its titles and per-item price, plus a flattened, de-duplicated item list across all shelves. cc selects the store region (and price currency); l accepts a language code or locale such as en or en-US, with the locale's primary language used for text.",
+        "operationId": "playstation-latest",
+        "parameters": [
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/playstation.merchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PlayStation Store latest-release shelves",
+        "tags": [
+          "playstation"
+        ]
+      }
+    },
+    "/playstation/page": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Reads any PlayStation Store merchandising page by alias (e.g. collections, subscriptions, or a promotional alias) and returns its shelves (sections) plus the curated collection links found on the page. Each collection link carries a category_id (UUID) you can pass to /playstation/category to fetch that collection's full, paginated title grid. Known aliases: collections, subscriptions, deals, latest. cc selects the store region (and price currency); l accepts a language code or locale such as en or en-US, with the locale's primary language used for text.",
+        "operationId": "playstation-page",
+        "parameters": [
+          {
+            "description": "Merchandising page alias",
+            "in": "query",
+            "name": "alias",
+            "required": true,
+            "type": "string",
+            "x-example": "collections"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/playstation.merchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a PlayStation Store merchandising page by alias",
+        "tags": [
+          "playstation"
+        ]
+      }
+    },
+    "/playstation/product": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns store metadata for a single PlayStation product/edition: title, np title id, parent concept id, product type and store classification, edition name, publisher, release date, platforms, genres, spoken/screen languages, content rating, aggregate star rating, purchase price, and media. cc selects the store region (and price currency); l accepts a language code or locale such as en or en-US, with the locale's primary language used for text.",
+        "operationId": "playstation-product",
+        "parameters": [
+          {
+            "description": "PlayStation product id",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "UP0001-PPSA01491_00-GAME000000000000"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/playstation.productResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PlayStation Store details for a single product",
+        "tags": [
+          "playstation"
+        ]
+      }
+    },
+    "/playstation/search": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a page of PlayStation Store search results (concepts and products) for a term, with pagination and per-item price, platforms, classification, and media. Pass page to advance; next_page is set when more results exist. cc selects the store region (and price currency); l accepts a language code or locale such as en or en-US, with the locale's primary language used for text.",
+        "operationId": "playstation-search",
+        "parameters": [
+          {
+            "description": "Search term",
+            "in": "query",
+            "name": "term",
+            "required": true,
+            "type": "string",
+            "x-example": "god of war"
+          },
+          {
+            "default": 1,
+            "description": "1-based page number",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "default": 24,
+            "description": "Results per page (max 48)",
+            "in": "query",
+            "name": "page_size",
+            "type": "integer"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/playstation.searchResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the PlayStation Store",
+        "tags": [
+          "playstation"
+        ]
+      }
+    },
+    "/playstation/suggest": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns typeahead-style PlayStation Store search suggestions for a partial or full term: id, name, classification, platforms, publisher, release date, price, a representative image, and a direct store URL per match. Matching is upstream-ordered and loose (it may include titles that only loosely relate to the term), not a ranked exact-substring search. limit caps how many suggestions are returned (max 20; the upstream API does not honor a higher value). cc selects the store region (and price currency); l accepts a language code or locale such as en or en-US, with the locale's primary language used for text.",
+        "operationId": "playstation-suggest",
+        "parameters": [
+          {
+            "description": "Search term (partial or full)",
+            "in": "query",
+            "name": "term",
+            "required": true,
+            "type": "string",
+            "x-example": "god of war"
+          },
+          {
+            "default": 5,
+            "description": "Maximum number of suggestions to return (max 20)",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "default": "us",
+            "description": "Store country code (ISO, selects currency)",
+            "in": "query",
+            "name": "cc",
+            "type": "string"
+          },
+          {
+            "default": "en",
+            "description": "Language code",
+            "in": "query",
+            "name": "l",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/playstation.suggestResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get PlayStation Store search suggestions for a term",
+        "tags": [
+          "playstation"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "playstation"
+    }
+  ]
+}

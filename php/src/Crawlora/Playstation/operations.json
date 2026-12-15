@@ -1,0 +1,759 @@
+{
+  "platform": "playstation",
+  "operationCount": 10,
+  "operationIds": [
+    "playstation-browse",
+    "playstation-category",
+    "playstation-concept",
+    "playstation-concept-reviews",
+    "playstation-deals",
+    "playstation-latest",
+    "playstation-page",
+    "playstation-product",
+    "playstation-search",
+    "playstation-suggest"
+  ],
+  "methods": {
+    "browse": "playstation-browse",
+    "category": "playstation-category",
+    "concept": "playstation-concept",
+    "concept_reviews": "playstation-concept-reviews",
+    "deals": "playstation-deals",
+    "latest": "playstation-latest",
+    "page": "playstation-page",
+    "product": "playstation-product",
+    "search": "playstation-search",
+    "suggest": "playstation-suggest"
+  },
+  "operations": {
+    "playstation-browse": {
+      "id": "playstation-browse",
+      "method": "GET",
+      "path": "/playstation/browse",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "release_date_desc",
+            "release_date_asc",
+            "price_asc",
+            "price_desc",
+            "name_asc",
+            "name_desc"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": 1,
+          "description": "1-based page number",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Repeatable facet:key filter taken from the grid facets, for example conceptGenres:ACTION or targetPlatforms:PS5. Values of one facet are OR-ed, different facets are AND-ed. Facet names: ageRating, conceptCompatibilityNotices, conceptGenres, conceptReleaseDate, productGenres, productReleaseDate, productVrCompatibility, storeDisplayClassification, targetPlatforms, webBasePrice",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "filter",
+          "type": "array",
+          "x-example": "targetPlatforms:PS5"
+        },
+        {
+          "description": "Sort order; omit for the store default",
+          "enum": [
+            "release_date_desc",
+            "release_date_asc",
+            "price_asc",
+            "price_desc",
+            "name_asc",
+            "name_desc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "playstation-category": {
+      "id": "playstation-category",
+      "method": "GET",
+      "path": "/playstation/category",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "filter",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "release_date_desc",
+            "release_date_asc",
+            "price_asc",
+            "price_desc",
+            "name_asc",
+            "name_desc"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category UUID",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "e7d3a34c-9a4a-4a94-a0d1-e42c94d0a3fb"
+        },
+        {
+          "default": 1,
+          "description": "1-based page number",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Repeatable facet:key filter taken from the grid facets, for example conceptGenres:ACTION or targetPlatforms:PS5. Values of one facet are OR-ed, different facets are AND-ed. Facet names: ageRating, conceptCompatibilityNotices, conceptGenres, conceptReleaseDate, productGenres, productReleaseDate, productVrCompatibility, storeDisplayClassification, targetPlatforms, webBasePrice",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "filter",
+          "type": "array",
+          "x-example": "targetPlatforms:PS5"
+        },
+        {
+          "description": "Sort order; omit for the store default",
+          "enum": [
+            "release_date_desc",
+            "release_date_asc",
+            "price_asc",
+            "price_desc",
+            "name_asc",
+            "name_desc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "playstation-concept": {
+      "id": "playstation-concept",
+      "method": "GET",
+      "path": "/playstation/concept",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric PlayStation concept id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "10000237"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "playstation-concept-reviews": {
+      "id": "playstation-concept-reviews",
+      "method": "GET",
+      "path": "/playstation/concept/reviews",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "latest",
+            "oldest",
+            "helpful"
+          ]
+        },
+        {
+          "name": "rating",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Numeric PlayStation concept id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "10002456"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        },
+        {
+          "default": 1,
+          "description": "1-based page number",
+          "in": "query",
+          "maximum": 10000,
+          "minimum": 1,
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 10,
+          "description": "Reviews per page",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 1,
+          "name": "page_size",
+          "type": "integer"
+        },
+        {
+          "default": "latest",
+          "description": "Sort order",
+          "enum": [
+            "latest",
+            "oldest",
+            "helpful"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Filter to one star rating (1-5)",
+          "in": "query",
+          "maximum": 5,
+          "minimum": 1,
+          "name": "rating",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "playstation-deals": {
+      "id": "playstation-deals",
+      "method": "GET",
+      "path": "/playstation/deals",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "playstation-latest": {
+      "id": "playstation-latest",
+      "method": "GET",
+      "path": "/playstation/latest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "playstation-page": {
+      "id": "playstation-page",
+      "method": "GET",
+      "path": "/playstation/page",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "alias",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Merchandising page alias",
+          "in": "query",
+          "name": "alias",
+          "required": true,
+          "type": "string",
+          "x-example": "collections"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "playstation-product": {
+      "id": "playstation-product",
+      "method": "GET",
+      "path": "/playstation/product",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "PlayStation product id",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "UP0001-PPSA01491_00-GAME000000000000"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "playstation-search": {
+      "id": "playstation-search",
+      "method": "GET",
+      "path": "/playstation/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "term",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "page_size",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search term",
+          "in": "query",
+          "name": "term",
+          "required": true,
+          "type": "string",
+          "x-example": "god of war"
+        },
+        {
+          "default": 1,
+          "description": "1-based page number",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        },
+        {
+          "default": 24,
+          "description": "Results per page (max 48)",
+          "in": "query",
+          "name": "page_size",
+          "type": "integer"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "playstation-suggest": {
+      "id": "playstation-suggest",
+      "method": "GET",
+      "path": "/playstation/suggest",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "term",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "cc",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "l",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Search term (partial or full)",
+          "in": "query",
+          "name": "term",
+          "required": true,
+          "type": "string",
+          "x-example": "god of war"
+        },
+        {
+          "default": 5,
+          "description": "Maximum number of suggestions to return (max 20)",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "default": "us",
+          "description": "Store country code (ISO, selects currency)",
+          "in": "query",
+          "name": "cc",
+          "type": "string"
+        },
+        {
+          "default": "en",
+          "description": "Language code",
+          "in": "query",
+          "name": "l",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
